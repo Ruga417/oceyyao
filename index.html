@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" 
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>27nammm</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:-apple-system,BlinkMacSystemFont,
+  "SF Pro Display","SF Pro Text",
+  "Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:#f2f2f7;
+  color:#1c1c1e;
+  overflow-x:hidden;
+  touch-action: manipulation;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skill-container {
+  margin: 20px;
+  padding: 18px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.skill-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.skill-item {
+  margin-bottom: 14px;
+}
+
+.epep-input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid #e5e5ea;
+  font-size:15px;
+  outline:none;
+  margin-bottom:10px;
+  background:rgba(255,255,255,.9);
+}
+
+.emote-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:14px;
+}
+
+.emote-grid img{
+  width:100%;
+  border-radius:14px;
+  background:rgba(255,255,255,.6);
+  backdrop-filter:blur(10px);
+  padding:6px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.emote-grid img:active{
+  transform:scale(.9);
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.75);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:18px;
+  font-size:14px;
+  backdrop-filter:blur(10px);
+  z-index:99;
+  animation:fadeToast .3s ease;
+}
+
+@keyframes fadeToast{
+  from{opacity:0;transform:translate(-50%,10px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 10px;
+  background: #e5e5ea;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #007aff, #5ac8fa);
+  width: 0;
+  animation: loadSkill 1.4s ease forwards;
+}
+
+.skill-fill.html { width: 10%; }
+.skill-fill.css { width: 10%; }
+.skill-fill.js { width: 10%; }
+
+@keyframes loadSkill {
+  from { width: 0; }
+}
+
+/* ===== FALL BG ===== */
+.fall-bg {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.emote-switch{
+  display:flex;
+  gap:10px;
+  margin:14px 0 16px;
+}
+
+.emote-switch button{
+  flex:1;
+  padding:12px 0;
+  border-radius:14px;
+  border:1px solid #e5e5ea;
+  background:#fff;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.emote-switch button.active{
+  background:#007aff;
+  color:#fff;
+  border-color:#007aff;
+}
+
+.emote-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.emote-grid img{
+  width:100%;
+  border-radius:14px;
+  cursor:pointer;
+  background:#000;
+  padding:6px;
+  transition:.15s;
+}
+
+.emote-grid img:active{
+  transform:scale(.92);
+}
+
+.shape {
+  position:absolute;
+  background-image:url("https://d.top4top.io/p_36886z4v40.jpeg");
+  background-size:cover;
+  background-position:center;
+  opacity:.38;
+  animation:fall linear infinite;
+}
+
+.circle{border-radius:50%;}
+.star{
+  clip-path:polygon(
+    50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,
+    50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.moon{
+  border-radius:50%;
+  box-shadow:inset -18px 0 0 rgba(255,255,255,.7);
+}
+.heart{transform:rotate(-45deg);}
+.heart::before,.heart::after{
+  content:"";
+  position:absolute;
+  width:100%;height:100%;
+  background-image:inherit;
+  background-size:cover;
+  border-radius:50%;
+}
+.heart::before{top:-50%;}
+.heart::after{left:50%;}
+
+@keyframes fall {
+  from{transform:translateY(-150px) rotate(0deg);}
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+.social-container{
+  margin: 14px 20px 36px;
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn{
+  flex: 1;
+  height: 62px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,.1);
+  transition: .25s ease;
+}
+
+.menu-page{
+  display:none;
+}
+
+.menu-page.active{
+  display:block;
+}
+
+/* HEADER */
+.menu-header{
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(14px);
+  padding:14px 16px;
+  text-align:center;
+  font-weight:700;
+  border-bottom:1px solid #e5e5ea;
+}
+
+.menu-title{
+  font-size:16px;
+}
+
+.back-btn{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:24px;
+  cursor:pointer;
+  color:#007aff;
+}
+
+/* KONTEN MENU */
+.menu-content button{
+  width:100%;
+  padding:16px;
+  font-size:16px;
+  font-weight:600;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+
+.menu-content button:not(:last-child){
+  border-bottom:1px solid #e5e5ea;
+}
+
+.social-btn img{
+  width: 26px;
+  height: 26px;
+  filter: 
+    invert(32%)
+    sepia(98%)
+    saturate(2000%)
+    hue-rotate(190deg)
+    brightness(95%)
+    contrast(95%);
+}
+
+.social-btn:active{
+  transform: scale(.94);
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  padding:50px 16px 30px;
+  display:flex;
+  justify-content:center;
+}
+
+.profile-card{
+  position:relative;
+  width:100%;
+  max-width:360px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(16px);
+  border-radius:26px;
+  padding:28px 20px 24px;
+  box-shadow:0 15px 40px rgba(0,0,0,.12);
+  text-align:center;
+}
+
+/* ⋯ BUTTON */
+.more-btn{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:rgba(0,0,0,.06);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ===== PROFILE ===== */
+.profile-wrap{position:relative;display:inline-block;}
+.profile-img{
+  width:120px;height:120px;
+  border-radius:50%;
+  border:4px solid #fff;
+  object-fit:cover;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.status{
+  position:absolute;
+  bottom:6px;right:6px;
+  width:28px;height:28px;
+  background:#2c2c2e;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  border:3px solid #fff;
+}
+
+.name{margin-top:16px;font-size:22px;font-weight:700;}
+.bio{margin-top:6px;font-size:15px;color:#6e6e73;}
+
+/* ===== SECTION ===== */
+.section{padding:18px 16px;}
+.card{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(14px);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 10px 28px rgba(0,0,0,.08);
+}
+
+/* ===== MENU OVERLAY ===== */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.15);
+  backdrop-filter:blur(8px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.menu{
+  width:260px;
+  background:rgba(255,255,255,.92);
+  border-radius:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+  overflow:hidden;
+  animation:pop .25s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.9);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+.menu button{
+  width:100%;
+  padding:16px;
+  font-size:16px;
+  font-weight:600;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+.menu button:not(:last-child){
+  border-bottom:1px solid #e5e5ea;
+}
+
+.menu .danger{color:#ff3b30;}
+</style>
+</head>
+
+<body>
+
+<div class="fall-bg" id="fallBg"></div>
+
+<div class="container">
+  <div class="profile-card">
+    <div class="more-btn" onclick="openMenu()">⋯</div>
+
+    <div class="profile-wrap">
+      <img src="https://d.top4top.io/p_36886z4v40.jpeg" class="profile-img">
+      <div class="status">🌙</div>
+    </div>
+
+    <div class="name">27nammm</div>
+    <div class="bio">Hãy sống cho chính mình</div>
+  </div>
+</div>
+
+<div class="skill-container">
+  <div class="skill-title">kỹ năng của tôi</div>
+
+  <div class="skill-item">
+    <div class="skill-top">
+      <span>HTML</span>
+      <span></span>
+    </div>
+    <div class="skill-bar">
+      <div class="skill-fill html"></div>
+    </div>
+  </div>
+
+  <div class="skill-item">
+    <div class="skill-top">
+      <span>CSS</span>
+      <span></span>
+    </div>
+    <div class="skill-bar">
+      <div class="skill-fill css"></div>
+    </div>
+  </div>
+
+  <div class="skill-item">
+    <div class="skill-top">
+      <span>JS</span>
+      <span></span>
+    </div>
+    <div class="skill-bar">
+      <div class="skill-fill js"></div>
+    </div>
+  </div>
+</div>
+
+<div class="social-container">
+  <a href="https://wa.me/639127763884" target="_blank" class="social-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png">
+  </a>
+
+  <a href="https://t.me/vafuvafu" target="_blank" class="social-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png">
+  </a>
+
+  <a href="https://instagram.com/27nammm" target="_blank" class="social-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+  </a>
+
+  <a href="https://discord.gg/vanzzvzz_94434" target="_blank" class="social-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png">
+  </a>
+</div>
+
+<!-- MENU -->
+<div class="overlay" id="overlay" onclick="closeMenu()">
+  <div class="menu" onclick="event.stopPropagation()">
+
+    <!-- MENU UTAMA -->
+    <div class="menu-page active" id="menu-main">
+      <button onclick="closeMenu()">𝙿𝚁𝙾𝙵𝙸𝙻𝙴</button>
+      <button onclick="openDownload()">𝙳𝙾𝚆𝙽𝙻𝙾𝙰𝙳𝙴𝚁</button>
+         <!--   <button onclick="openTools()">𝚃𝙾𝙾𝙻𝚂</button>  -->
+         <button onclick="openngepngep()">𝙵𝚁𝙴𝙴 𝙵𝙸𝚁𝙴</button>
+
+    </div>
+
+    <!-- MENU TOOLS -->
+    <div class="menu-page" id="menu-tools">
+
+      <!-- HEADER -->
+      <div class="menu-header">
+        <span class="back-btn" onclick="backToMain()">‹</span>
+        <span class="menu-title">̣nɔ ƃûoɔ nuǝɯ</span>
+      </div>
+
+      <!-- ISI MENU -->
+      <div class="menu-content">
+        <button onclick="location.href='/hdfoto.html'">HD Foto</button>
+        <button>Tool Lainnya</button>
+      </div>
+
+    </div>
+
+
+    
+    <div class="menu-page" id="menu-download">
+
+      <!-- HEADER -->
+      <div class="menu-header">
+        <span class="back-btn" onclick="backToMain()">‹</span>
+        <span class="menu-title">ƃú̂onx ı̣̉ɐʇ nuǝɯ</span>
+      </div>
+
+      <!-- ISI MENU -->
+      <div class="menu-content">
+        <button onclick="openTikTok()">𝚃𝙸𝙺𝚃𝙾𝙺</button>
+        <button onclick="openIG()">𝙸𝙽𝚂𝚃𝙰𝙶𝚁𝙰𝙼</button>
+      </div>
+
+    </div>
+
+<div class="menu-page" id="menu-epep">
+
+      <!-- HEADER -->
+      <div class="menu-header">
+        <span class="back-btn" onclick="backToMain()">‹</span>
+        <span class="menu-title">ƃú̂onx ı̣̉ɐʇ nuǝɯ</span>
+      </div>
+
+      <!-- ISI MENU -->
+      <div class="menu-content">
+        <button onclick="openemoteff()">𝙴𝙼𝙾𝚃𝙴</button>
+      </div>
+
+    </div>
+
+<!-- MENU EPEP -->
+<div class="menu-page" id="menu-emoteff" style="padding:16px">
+
+<div class="menu-header">
+        <span class="back-btn" onclick="backToepep()">‹</span>
+        <span class="menu-title">biểu cảm Free Fire</span>
+      </div>
+
+  <!-- TC -->
+  <input id="epep-tc" class="epep-input" placeholder="TEAMCODE">
+
+  <!-- COUNTRY -->
+  <select id="epep-country" class="epep-input">
+    <option value="id">Indonesia</option>
+    <option value="india">India</option>
+    <option value="viet">Vietnam</option>
+  </select>
+
+  <!-- PILIH JUMLAH UID -->
+  <select id="epep-uid-count" class="epep-input" onchange="updateUIDFields()">
+    <option value="1">1 UID</option>
+    <option value="2">2 UID</option>
+    <option value="3">3 UID</option>
+    <option value="4">4 UID</option>
+  </select>
+
+  <!-- UID INPUT -->
+  <div id="uid-fields">
+    <input id="epep-uid1" class="epep-input" placeholder="UID">
+    <input id="epep-uid2" class="epep-input" placeholder="UID" style="display:none">
+    <input id="epep-uid3" class="epep-input" placeholder="UID" style="display:none">
+    <input id="epep-uid4" class="epep-input" placeholder="UID" style="display:none">
+  </div>
+
+<!-- SWITCH EMOTE TYPE -->
+<div class="emote-switch">
+  <button id="btn-evo" class="active" onclick="loadEvo()">EVO</button>
+  <button id="btn-kece" onclick="loadKece()">DANCE</button>
+</div>
+
+  <!-- LIST EMOTE -->
+  <div class="emote-grid" id="emoteGrid"></div>
+
+</div>
+
+<!-- MENU INSTAGRAM -->
+<div class="menu-page" id="menu-instagram">
+
+  <!-- HEADER -->
+  <div class="menu-header">
+    <span class="back-btn" onclick="backToDownload()">‹</span>
+    <span class="menu-title">Tải xuống Instagram</span>
+  </div>
+
+  <!-- ISI -->
+  <div class="menu-content" style="padding:16px">
+
+    <input id="ig-url" placeholder="Dán liên kết Instagram vào đây."
+      style="
+        width:100%;
+        padding:14px 16px;
+        border-radius:16px;
+        border:1px solid #e5e5ea;
+        font-size:15px;
+        outline:none;
+        margin-bottom:12px;
+      ">
+
+    <button onclick="downloadIG()"
+      style="
+        width:100%;
+        padding:14px;
+        border-radius:16px;
+        border:none;
+        background:#007aff;
+        color:#fff;
+        font-weight:700;
+        font-size:16px;
+        margin-bottom:14px;
+      ">
+      tải xuống
+    </button>
+
+    <div id="ig-loading" style="font-size:14px;color:#6e6e73"></div>
+
+    <div id="ig-result" style="display:none;margin-top:14px">
+      <div id="ig-info"
+        style="font-size:14px;margin-bottom:12px;color:#1c1c1e">
+      </div>
+
+      <div id="ig-buttons"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MENU TIKTOK -->
+<div class="menu-page" id="menu-tiktok">
+
+  <!-- HEADER -->
+  <div class="menu-header">
+    <span class="back-btn" onclick="backToDownload()">‹</span>
+    <span class="menu-title">Trình tải xuống TikTok</span>
+  </div>
+
+  <!-- ISI -->
+  <div class="menu-content" style="padding:16px">
+    <input id="tt-url" placeholder="Dán liên kết TikTok vào đây."
+      style="
+        width:100%;
+        padding:14px 16px;
+        border-radius:16px;
+        border:1px solid #e5e5ea;
+        font-size:15px;
+        outline:none;
+        margin-bottom:12px;
+      ">
+
+    <button onclick="downloadTT()"
+      style="
+        width:100%;
+        padding:14px;
+        border-radius:16px;
+        border:none;
+        background:#007aff;
+        color:#fff;
+        font-weight:700;
+        font-size:16px;
+        margin-bottom:14px;
+      ">
+      Tải xuống
+    </button>
+
+    <div id="tt-loading" style="font-size:14px;color:#6e6e73"></div>
+
+    <div id="tt-result" style="display:none;margin-top:14px">
+      <img id="tt-cover"
+        style="width:100%;border-radius:18px;margin-bottom:10px">
+
+      <div style="font-size:14px;margin-bottom:12px">
+        <b id="tt-title"></b><br>
+        <small id="tt-author"></small>
+      </div>
+
+<button id="tt-mp4"
+  style="
+    width:100%;
+    padding:14px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#007aff,#5ac8fa);
+    color:#fff;
+    font-weight:700;
+    border:none;
+    margin-bottom:10px;
+  ">
+  Download
+</button>
+
+    </div>
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+<script>
+/* FALLING SHAPES */
+const bg=document.getElementById("fallBg");
+const shapes=["circle","heart","star","moon"];
+for(let i=0;i<45;i++){
+  const el=document.createElement("div");
+  el.className="shape "+shapes[Math.floor(Math.random()*shapes.length)];
+  const s=Math.random()*50+40;
+  el.style.width=s+"px";
+  el.style.height=s+"px";
+  el.style.left=Math.random()*100+"%";
+  el.style.animationDuration=Math.random()*14+14+"s";
+  el.style.animationDelay=Math.random()*-20+"s";
+  bg.appendChild(el);
+}
+
+</script>
+<script>
+const skills = document.querySelectorAll('.skill-fill');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+});
+
+skills.forEach(skill => {
+  skill.style.animationPlayState = 'paused';
+  observer.observe(skill);
+});
+</script>
+<script>
+// Anti zoom pinch (iOS & Android)
+document.addEventListener('gesturestart', function (e) {
+  e.preventDefault();
+});
+
+document.addEventListener('gesturechange', function (e) {
+  e.preventDefault();
+});
+
+document.addEventListener('gestureend', function (e) {
+  e.preventDefault();
+});
+
+// Anti double tap zoom
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function (e) {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 300) {
+    e.preventDefault();
+  }
+  lastTouchEnd = now;
+}, false);
+</script>
+<script>
+function openMenu(){
+  document.getElementById("overlay").style.display="flex";
+  showMainMenu();
+}
+
+function closeMenu(){
+  document.getElementById("overlay").style.display = "none";
+
+  // reset semua menu
+  document.querySelectorAll(".menu-page").forEach(m=>{
+    m.classList.remove("active");
+  });
+
+  // tampilkan menu utama
+  document.getElementById("menu-main").classList.add("active");
+}
+
+function openTools(){
+  document.getElementById("menu-main").classList.remove("active");
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-epep").classList.remove("active");
+  document.getElementById("menu-tools").classList.add("active");
+}
+
+function openngepngep(){
+  document.getElementById("menu-main").classList.remove("active");
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-tools").classList.remove("active");
+  document.getElementById("menu-epep").classList.add("active");
+}
+
+function openDownload(){
+  document.getElementById("menu-main").classList.remove("active");
+  document.getElementById("menu-tools").classList.remove("active");
+  document.getElementById("menu-epep").classList.remove("active");
+  document.getElementById("menu-download").classList.add("active");
+}
+
+function backToMain(){
+  document.getElementById("menu-tools").classList.remove("active");
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-epep").classList.remove("active");
+  document.getElementById("menu-main").classList.add("active");
+}
+
+function showMainMenu(){
+  document.getElementById("menu-tools").classList.remove("active");
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-epep").classList.remove("active");
+  document.getElementById("menu-main").classList.add("active");
+}
+</script>
+<script>
+function openTikTok(){
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-instagram").classList.remove("active");
+  document.getElementById("menu-tiktok").classList.add("active");
+}
+
+function openIG(){
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-tiktok").classList.remove("active");
+  document.getElementById("menu-instagram").classList.add("active");
+}
+
+function openemoteff(){
+document.getElementById("menu-epep").classList.remove("active");
+  document.getElementById("menu-emoteff").classList.add("active");
+}
+
+function backToepep(){
+  document.getElementById("menu-emoteff").classList.remove("active");
+  document.getElementById("menu-epep").classList.add("active");
+}
+
+function backToDownload(){
+  document.getElementById("menu-tiktok").classList.remove("active");
+  document.getElementById("menu-instagram").classList.remove("active");
+  document.getElementById("menu-download").classList.add("active");
+}
+
+</script>
+
+<script>
+async function downloadBlob(url, filename){
+  const res = await fetch(url);
+  const blob = await res.blob();
+
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+
+  setTimeout(() => {
+    URL.revokeObjectURL(blobUrl);
+    a.remove();
+  }, 1000);
+}
+</script>
+
+<script>
+let ttVideoUrl = "";
+let ttVideoId = "";
+
+async function downloadTT(){
+  const url=document.getElementById("tt-url").value.trim();
+  if(!url) return alert("Masukkan link TikTok!");
+
+  const loading=document.getElementById("tt-loading");
+  const result=document.getElementById("tt-result");
+
+  loading.textContent="Đang truy xuất dữ liệu TikTok...";
+  result.style.display="none";
+
+  try{
+    const res = await fetch(
+      `https://api-faa.my.id/faa/tiktok?url=${encodeURIComponent(url)}`
+    );
+    const json = await res.json();
+    if(!json.status) throw "error";
+
+    const data = json.result;
+
+    ttVideoUrl = data.data;
+    ttVideoId = data.id;
+
+    document.getElementById("tt-cover").src = data.cover;
+    document.getElementById("tt-title").textContent = data.title;
+    document.getElementById("tt-author").textContent =
+      "@"+data.author.nickname;
+
+    // MP4
+    document.getElementById("tt-mp4").onclick = () => {
+      downloadBlob(ttVideoUrl, ttVideoId + ".mp4");
+    };
+
+    result.style.display="block";
+    loading.textContent="";
+  }
+  catch(e){
+    loading.textContent="sistem sedang mengalami masalah, coba lagi nanti..";
+  }
+}
+</script>
+<script>
+async function downloadIG(){
+  const url = document.getElementById("ig-url").value.trim();
+  if(!url) return alert("Nhập link Instagram!");
+
+  const loading = document.getElementById("ig-loading");
+  const result  = document.getElementById("ig-result");
+  const buttons = document.getElementById("ig-buttons");
+  const info    = document.getElementById("ig-info");
+
+  loading.textContent = "Sử dụng phương tiện truyền thông Instagram...";
+  result.style.display = "none";
+  buttons.innerHTML = "";
+
+  try{
+    const res = await fetch(
+      `https://api-faa.my.id/faa/igdl?url=${encodeURIComponent(url)}`
+    );
+    const json = await res.json();
+    if(!json.status) throw "error";
+
+    const data = json.result;
+
+    info.innerHTML = `
+      <b>@${data.metadata.username}</b><br>
+      ❤️ ${data.metadata.like} · 💬 ${data.metadata.comment}
+    `;
+
+    data.url.forEach((mediaUrl, i) => {
+      const isVideo = mediaUrl.includes(".mp4");
+      const ext = isVideo ? "mp4" : "jpg";
+
+      const btn = document.createElement("button");
+      btn.textContent = `Download`;
+      btn.style.cssText = `
+        width:100%;
+        padding:14px;
+        border-radius:16px;
+        border:none;
+        background:linear-gradient(135deg,#007aff,#5ac8fa);
+        color:#fff;
+        font-weight:700;
+        font-size:15px;
+        margin-bottom:10px;
+      `;
+
+      btn.onclick = () => {
+        downloadBlob(mediaUrl, `instagram_${i+1}.${ext}`);
+      };
+
+      buttons.appendChild(btn);
+    });
+
+    result.style.display = "block";
+    loading.textContent = "";
+  }
+  catch(e){
+    loading.textContent = "gagal brow.";
+  }
+}
+</script>
+
+<script>
+const emoteListevo = [
+  "909000090",
+  "909035012",
+  "909000098",
+  "909000068",
+  "909051003",
+  "909041005",
+  "909038010",
+  "909033002",
+  "909040010",
+  "909049010",
+  "909042008",
+  "909038012",
+  "909035007",
+  "909000063",
+  "909000085",
+  "909040006",
+  "909039011",
+  "909037011", 
+  "909000075", 
+  "909000081"
+];
+
+const emoteListkece = [
+  "909000014",
+  "909046015",
+  "909044015",
+  "909034010",
+  "909036006",
+  "909050009",
+  "909037010",
+  "909046001",
+  "909044005",
+  "909041002",
+  "909035006",
+  "909042003",
+  "909042007",
+  "909034001",
+  "909050008",
+  "909040011",
+  "909043002",
+  "909000012", 
+  "909041001", 
+  "909047003",
+  "909040008",
+  "909046016",
+  "909043013",
+  "909039012"
+];
+
+const grid = document.getElementById("emoteGrid");
+
+function renderEmote(list, type){
+  grid.innerHTML = "";
+  list.forEach(id=>{
+    const img = document.createElement("img");
+    img.src =
+      type === "evo"
+      ? `https://shadow-emotelist.onrender.com/data/evo/${id}.png`
+      : `https://shadow-emotelist.onrender.com/data/dance/${id}.png`;
+
+    img.onclick = ()=> sendEmote(id);
+    grid.appendChild(img);
+  });
+}
+
+/* SEND EMOTE */
+function sendEmote(emote_id){
+  const tc   = document.getElementById("epep-tc").value.trim();
+  const uid1 = document.getElementById("epep-uid1").value.trim();
+  const uid2 = document.getElementById("epep-uid2").value.trim();
+  const uid3 = document.getElementById("epep-uid3").value.trim();
+  const uid4 = document.getElementById("epep-uid4").value.trim();
+  const country = document.getElementById("epep-country").value;
+
+  if(!tc || !uid1){
+    showToast("tc/uid nya diisi kontol");
+    return;
+  }
+
+  let baseUrl = "";
+  if(country==="id") baseUrl="https://caynnmac-apisvp.up.railway.app/join";
+  if(country==="india") baseUrl="https://caynnmac-indiaapisvp.up.railway.app/join";
+  if(country==="viet") baseUrl="https://caynnmac-vietapisvp.up.railway.app/join";
+
+  const url =
+    `${baseUrl}?tc=${tc}&uid1=${uid1}&uid2=${uid2}&uid3=${uid3}&uid4=${uid4}&emote_id=${emote_id}`;
+
+  /* WEB YANG BUKA, BUKAN USER */
+  fetch(url)
+    .then(()=> showToast("✅"))
+    .catch(()=> showToast("✅"));
+}
+
+/* TOAST */
+function showToast(text){
+  const t=document.createElement("div");
+  t.className="toast";
+  t.textContent=text;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2200);
+}
+</script>
+<script>
+function updateUIDFields(){
+  const count = parseInt(
+    document.getElementById("epep-uid-count").value
+  );
+
+  for(let i=1;i<=4;i++){
+    const input = document.getElementById("epep-uid"+i);
+    if(i <= count){
+      input.style.display = "block";
+    }else{
+      input.style.display = "none";
+      input.value = "";
+    }
+  }
+}
+
+/* default */
+updateUIDFields();
+
+function loadEvo(){
+  setActive("btn-evo");
+  renderEmote(emoteListevo,"evo");
+}
+
+function loadKece(){
+  setActive("btn-kece");
+  renderEmote(emoteListkece,"kece");
+}
+
+function setActive(id){
+  document.querySelectorAll(".emote-switch button")
+    .forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+loadEvo();
+</script>
+</body>
+</html>
