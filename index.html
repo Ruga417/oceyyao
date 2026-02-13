@@ -11,6 +11,94 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable
 
 html { scroll-behavior:smooth; }
 
+/* WRAPPER PROFILE */
+.ff-wrapper{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+  background:rgba(255,255,255,.95);
+  padding:20px;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+/* KIRI */
+.ff-left{
+  flex:1;
+}
+
+/* KANAN (CLOTHES) */
+.ff-right{
+  width:110px;
+}
+
+/* AVATAR */
+.ff-avatar{
+  width:95px;
+  height:95px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #fff;
+  background:#000;
+}
+
+/* NAMA */
+.ff-name{
+  font-size:20px;
+  font-weight:700;
+  margin-top:10px;
+}
+
+/* UID */
+.ff-uid{
+  font-size:13px;
+  color:#666;
+}
+
+/* ===== STATS GRID 2 KOLom ===== */
+.ff-stats{
+  margin-top:15px;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:12px;
+}
+
+/* BOX INFO */
+.ff-stats div{
+  background:#f2f2f2;
+  padding:10px;
+  border-radius:14px;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:500;
+}
+
+/* Kalau item terakhir ganjil → full lebar */
+.ff-stats div:last-child:nth-child(odd){
+  grid-column: span 2;
+}
+
+/* CLOTHES LIST */
+.clothes-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.clothes-list img{
+  width:100%;
+  border-radius:14px;
+  background:#111;
+  padding:6px;
+  transition:.2s;
+}
+
+.clothes-list img:hover{
+  transform:scale(1.05);
+}
+
 body {
   font-family:-apple-system,BlinkMacSystemFont,
   "SF Pro Display","SF Pro Text",
@@ -525,11 +613,130 @@ body {
 
       <!-- ISI MENU -->
       <div class="menu-content">
-        <button onclick="openTikTok()">𝚃𝙸𝙺𝚃𝙾𝙺</button>
-        <button onclick="openIG()">𝙸𝙽𝚂𝚃𝙰𝙶𝚁𝙰𝙼</button>
-      </div>
+  <button onclick="openTikTok()">𝚃𝙸𝙺𝚃𝙾𝙺</button>
+  <button onclick="openIG()">𝙸𝙽𝚂𝚃𝙰𝙶𝚁𝙰𝙼</button>
+  <button onclick="openPIN()">𝙿𝙸𝙽𝚃𝙴𝚁𝙴𝚂𝚃</button>
+  <button onclick="openMF()">𝙼𝙴𝙳𝙸𝙰𝙵𝙸𝚁𝙴</button>
+</div>
 
     </div>
+
+<div class="menu-page" id="menu-mediafire">
+
+  <div class="menu-header">
+    <span class="back-btn" onclick="backToDownload()">‹</span>
+    <span class="menu-title">Trình tải xuống MediaFire</span>
+  </div>
+
+  <div class="menu-content" style="padding:16px">
+
+    <input id="mf-url"
+      class="epep-input"
+      placeholder="mediafire link">
+
+    <input id="mf-chat"
+      class="epep-input"
+      placeholder="Tele id (start @cbiovafubot)">
+
+    <button onclick="downloadMF()"
+      style="
+        width:100%;
+        padding:14px;
+        border-radius:16px;
+        border:none;
+        background:#007aff;
+        color:#fff;
+        font-weight:700;
+        font-size:16px;
+        margin-bottom:10px;
+      ">
+      Download
+    </button>
+
+    <button onclick="sendMFtoTG()"
+      style="
+        width:100%;
+        padding:14px;
+        border-radius:16px;
+        border:none;
+        background:linear-gradient(135deg,#22c55e,#16a34a);
+        color:#fff;
+        font-weight:700;
+        font-size:16px;
+      ">
+      Send Telegram
+    </button>
+
+    <div id="mf-status"
+      style="margin-top:12px;font-size:14px;color:#6e6e73">
+    </div>
+
+  </div>
+</div>
+
+<!-- MENU PINTEREST -->
+<div class="menu-page" id="menu-pinterest">
+
+  <div class="menu-header">
+    <span class="back-btn" onclick="backToDownload()">‹</span>
+    <span class="menu-title">Tải xuống Pinterest</span>
+  </div>
+
+  <div class="menu-content" style="padding:16px">
+
+    <input id="pin-url"
+      placeholder="Dán liên kết Pinterest vào đây."
+      style="
+        width:100%;
+        padding:14px 16px;
+        border-radius:16px;
+        border:1px solid #e5e5ea;
+        font-size:15px;
+        outline:none;
+        margin-bottom:12px;
+      ">
+
+    <button onclick="downloadPIN()"
+      style="
+        width:100%;
+        padding:14px;
+        border-radius:16px;
+        border:none;
+        background:#007aff;
+        color:#fff;
+        font-weight:700;
+        font-size:16px;
+        margin-bottom:14px;
+      ">
+      Tải xuống
+    </button>
+
+    <div id="pin-loading" style="font-size:14px;color:#6e6e73"></div>
+
+    <div id="pin-result" style="display:none;margin-top:14px">
+      <img id="pin-thumb"
+        style="width:100%;border-radius:18px;margin-bottom:10px">
+
+      <div style="font-size:14px;margin-bottom:12px">
+        <b id="pin-title"></b>
+      </div>
+
+      <button id="pin-download"
+        style="
+          width:100%;
+          padding:14px;
+          border-radius:16px;
+          background:linear-gradient(135deg,#007aff,#5ac8fa);
+          color:#fff;
+          font-weight:700;
+          border:none;
+        ">
+        Download
+      </button>
+    </div>
+
+  </div>
+</div>
 
 <div class="menu-page" id="menu-epep">
 
@@ -540,11 +747,53 @@ body {
       </div>
 
       <!-- ISI MENU -->
-      <div class="menu-content">
-        <button onclick="openemoteff()">𝙴𝙼𝙾𝚃𝙴</button>
-      </div>
+<div class="menu-content">
+  <button onclick="openemoteff()">𝙴𝙼𝙾𝚃𝙴</button>
+  <button onclick="openFFProfile()">𝙿𝚁𝙾𝙵𝙸𝙻𝙴 𝙸𝙽𝙵𝙾</button>
+</div>
 
     </div>
+
+<!-- MENU FF PROFILE -->
+<div class="menu-page" id="menu-ffprofile" style="padding:16px">
+
+  <div class="menu-header">
+    <span class="back-btn" onclick="backToepep()">‹</span>
+    <span class="menu-title">Free Fire Profile</span>
+  </div>
+
+  <!-- UID -->
+  <input id="ff-uid"
+    class="epep-input"
+    placeholder="Masukkan UID">
+
+  <button onclick="getFFProfile()"
+    style="
+      width:100%;
+      padding:14px;
+      border-radius:16px;
+      border:none;
+      background:#007aff;
+      color:#fff;
+      font-weight:700;
+      font-size:16px;
+      margin-bottom:14px;
+    ">
+    Cek Profile
+  </button>
+
+  <div id="ff-loading"
+    style="font-size:14px;color:#6e6e73;margin-bottom:10px">
+  </div>
+
+  <div id="ff-result"
+    style="display:none;background:rgba(255,255,255,.7);
+           backdrop-filter:blur(12px);
+           padding:16px;
+           border-radius:20px;">
+  </div>
+
+</div>
 
 <!-- MENU EPEP -->
 <div class="menu-page" id="menu-emoteff" style="padding:16px">
@@ -826,33 +1075,65 @@ function showMainMenu(){
 function openTikTok(){
   document.getElementById("menu-download").classList.remove("active");
   document.getElementById("menu-instagram").classList.remove("active");
+  document.getElementById("menu-pinterest").classList.remove("active");
+  document.getElementById("menu-mediafire").classList.remove("active");
   document.getElementById("menu-tiktok").classList.add("active");
 }
 
 function openIG(){
   document.getElementById("menu-download").classList.remove("active");
   document.getElementById("menu-tiktok").classList.remove("active");
+  document.getElementById("menu-pinterest").classList.remove("active");
+  document.getElementById("menu-mediafire").classList.remove("active");
   document.getElementById("menu-instagram").classList.add("active");
 }
+
+
+function openMF(){
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-tiktok").classList.remove("active");
+  document.getElementById("menu-instagram").classList.remove("active");
+  document.getElementById("menu-pinterest").classList.remove("active");
+  document.getElementById("menu-mediafire").classList.add("active");
+}
+function openPIN(){
+  document.getElementById("menu-download").classList.remove("active");
+  document.getElementById("menu-tiktok").classList.remove("active");
+  document.getElementById("menu-instagram").classList.remove("active");
+  document.getElementById("menu-mediafire").classList.remove("active");
+  document.getElementById("menu-pinterest").classList.add("active");
+}
+
+function backToDownload(){
+  document.getElementById("menu-tiktok").classList.remove("active");
+  document.getElementById("menu-instagram").classList.remove("active");
+  document.getElementById("menu-pinterest").classList.remove("active");
+  document.getElementById("menu-mediafire").classList.remove("active");
+  document.getElementById("menu-download").classList.add("active");
+}
+
+</script>
+
+<script>
 
 function openemoteff(){
 document.getElementById("menu-epep").classList.remove("active");
   document.getElementById("menu-emoteff").classList.add("active");
 }
 
+function openFFProfile(){
+  document.getElementById("menu-epep").classList.remove("active");
+  document.getElementById("menu-emoteff").classList.remove("active");
+  document.getElementById("menu-ffprofile").classList.add("active");
+}
+
 function backToepep(){
   document.getElementById("menu-emoteff").classList.remove("active");
+  document.getElementById("menu-ffprofile").classList.remove("active");
   document.getElementById("menu-epep").classList.add("active");
 }
 
-function backToDownload(){
-  document.getElementById("menu-tiktok").classList.remove("active");
-  document.getElementById("menu-instagram").classList.remove("active");
-  document.getElementById("menu-download").classList.add("active");
-}
-
 </script>
-
 <script>
 async function downloadBlob(url, filename){
   const res = await fetch(url);
@@ -974,6 +1255,63 @@ async function downloadIG(){
   }
   catch(e){
     loading.textContent = "gagal brow.";
+  }
+}
+</script>
+
+<script>
+async function downloadPIN(){
+  const url = document.getElementById("pin-url").value.trim();
+  if(!url) return alert("Masukkan link Pinterest!");
+
+  const loading = document.getElementById("pin-loading");
+  const result  = document.getElementById("pin-result");
+
+  loading.textContent = "Đang truy xuất dữ liệu Pinterest...";
+  result.style.display = "none";
+
+  try{
+    const api =
+      `https://api-faa.my.id/faa/pin-down?url=${encodeURIComponent(url)}`;
+
+    const res = await fetch(api);
+    const json = await res.json();
+    if(!json.status) throw "error";
+
+    const data  = json.result;
+    const media = data.medias[0];
+
+    document.getElementById("pin-thumb").src = data.thumbnail;
+    document.getElementById("pin-title").textContent =
+      data.title || "Pinterest";
+
+    document.getElementById("pin-download").onclick = async () => {
+
+      // 🔥 FETCH LEWAT API (BUKAN LANGSUNG KE PINTEREST)
+      const fileRes = await fetch(media.url, { mode:"cors" });
+      const blob = await fileRes.blob();
+
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download =
+        (data.title || "pinterest")
+          .replace(/[^a-z0-9]/gi,"_") + "." + media.ext;
+
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(()=>{
+        URL.revokeObjectURL(blobUrl);
+        a.remove();
+      },1000);
+    };
+
+    loading.textContent="";
+    result.style.display="block";
+
+  }catch(e){
+    loading.textContent="Pinterest download gagal.";
   }
 }
 </script>
@@ -1120,5 +1458,190 @@ function setActive(id){
 
 loadEvo();
 </script>
+
+<script>
+/* ===== MEDIAFIRE CONFIG ===== */
+const MF_API =
+  "https://api.velixs.com/mediafire?apikey=52c44808694aebb70360d04ffb43114561ecacab49dd732158&url=";
+
+const TG_BOT =
+  "8587035023:AAGCcBBY8R4gmPT07twxOsScyy-CYkHfFIs";
+
+/* ===== DOWNLOAD DIRECT ===== */
+async function downloadMF(){
+  const url = document.getElementById("mf-url").value.trim();
+  const status = document.getElementById("mf-status");
+
+  if(!url){
+    status.textContent = "Liên kết MediaFire trống";
+    return;
+  }
+
+  status.textContent = "Đang tải tập tin, vui lòng chờ.";
+
+  try{
+    const res = await fetch(
+      MF_API + encodeURIComponent(url)
+    );
+    const json = await res.json();
+
+    const direct = json?.data?.link;
+    const name   = json?.data?.title || "mediafire";
+
+    if(!direct) throw "Link tidak valid";
+
+    status.textContent = "Bắt đầu tải xuống...";
+
+    // download blob (ANTI BLOCK SAFARI)
+    const file = await fetch(direct);
+    const blob = await file.blob();
+
+    const a = document.createElement("a");
+    const blobUrl = URL.createObjectURL(blob);
+    a.href = blobUrl;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+
+    setTimeout(()=>{
+      URL.revokeObjectURL(blobUrl);
+      a.remove();
+    },1000);
+
+    status.textContent = "✅";
+
+  }catch(e){
+    status.textContent = "❌";
+  }
+}
+
+/* ===== SEND TO TELEGRAM ===== */
+async function sendMFtoTG(){
+  const url    = document.getElementById("mf-url").value.trim();
+  const chatId = document.getElementById("mf-chat").value.trim();
+  const status = document.getElementById("mf-status");
+
+  if(!url || !chatId){
+    status.textContent = "id tele nya isi dlu kontol";
+    return;
+  }
+
+  status.textContent = "
+  đang tải xuống tệp.";
+
+  try{
+    const meta = await fetch(
+      MF_API + encodeURIComponent(url)
+    ).then(r=>r.json());
+
+    const direct = meta?.data?.link;
+    const name   = meta?.data?.title || "mediafire";
+
+    if(!direct) throw "Direct link gagal";
+
+    status.textContent = "Download file...";
+
+    const file = await fetch(direct);
+    const blob = await file.blob();
+
+    status.textContent = "Hiện đang gửi đến Telegram...";
+
+    const fd = new FormData();
+    fd.append("chat_id", chatId);
+    fd.append("document", blob, name);
+
+    const tg = await fetch(
+      `https://api.telegram.org/bot${TG_BOT}/sendDocument`,
+      { method:"POST", body:fd }
+    ).then(r=>r.json());
+
+    if(!tg.ok) throw tg.description;
+
+    status.textContent = "✅";
+
+  }catch(e){
+    status.textContent = "❌";
+  }
+}
+</script>
+
+<script>
+async function getFFProfile(){
+
+  const uid = document.getElementById("ff-uid").value.trim();
+  const loading = document.getElementById("ff-loading");
+  const result  = document.getElementById("ff-result");
+
+  if(!uid){
+    alert("Masukkan UID dulu");
+    return;
+  }
+
+  loading.textContent = "Mengambil data profile...";
+  result.style.display = "none";
+
+  try{
+
+    const res = await fetch(
+      `https://inpoarakbos.vercel.app/player-info?uid=${uid}`
+    );
+
+    const json = await res.json();
+    if(!json.basicInfo) throw "error";
+
+    const b = json.basicInfo;
+    const s = json.socialInfo;
+
+    // ambil clothes
+    let clothes = json.profileInfo?.clothes || [];
+
+    // balik urutan (biar sesuai contoh kamu)
+    clothes.reverse();
+
+    let clothesHTML = "";
+    clothes.forEach(id=>{
+      clothesHTML += `
+        <img src="https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${id}.png"
+             onerror="this.style.display='none'">
+      `;
+    });
+
+    result.innerHTML = `
+      <div class="ff-wrapper">
+
+        <div class="ff-left">
+          <img src="https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/${b.headPic}.png"
+               class="ff-avatar">
+
+          <div class="ff-name">${b.nickname}</div>
+          <div class="ff-uid">UID: ${b.accountId}</div>
+
+          <div class="ff-stats">
+  <div>🎮 𝙻𝚟 ${b.level}</div>
+  <div>🏆 𝚋𝚛 ${b.rank}</div>
+  <div>⭐ 𝚙𝚘𝚒𝚗𝚝 ${b.rankingPoints}</div>
+  <div>🎯 𝚌𝚜𝚛 ${b.csRank}</div>
+  <div>❤️ 𝚕𝚒𝚔𝚎 ${b.liked}</div>
+</div>
+        </div>
+
+        <div class="ff-right">
+          <div class="clothes-list">
+            ${clothesHTML}
+          </div>
+        </div>
+
+      </div>
+    `;
+
+    loading.textContent = "";
+    result.style.display = "block";
+
+  }catch(e){
+    loading.textContent = "Profile tidak ditemukan / server error.";
+  }
+}
+</script>
+
 </body>
 </html>
